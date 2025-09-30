@@ -1,0 +1,27 @@
+.git
+.gitignore
+README.md
+*.md
+.env
+.env.*
+docker-compose.yml
+Dockerfile
+
+# Бинарники и кэши
+*.exe
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+
+# Тесты
+*_test.go
+testdata/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

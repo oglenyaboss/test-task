@@ -1,0 +1,1529 @@
+{
+  "info": {
+    "_postman_id": "event-processing-system",
+    "name": "Event Processing System API - Complete Test Suite",
+    "description": "Полная коллекция для тестирования системы обработки событий с маршрутизацией, поиском и управлением клиентами. Включает позитивные и негативные сценарии, граничные случаи и валидацию.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "📌 Event Processing - Client",
+      "description": "Все события для сущности Client (created, updated, deleted)",
+      "item": [
+        {
+          "name": "✅ Client Created - Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"{{test_client_id}}\",\n    \"name\": \"Test Client\",\n    \"email\": \"test@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное создание клиента"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Client Updated - Success",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"updated\",\n  \"payload\": {\n    \"id\": \"{{test_client_id}}\",\n    \"name\": \"Updated Client Name\",\n    \"email\": \"updated@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное обновление клиента"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Client Deleted - Success",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"deleted\",\n  \"payload\": {\n    \"id\": \"{{test_client_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное удаление клиента"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Client Created - With Full Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"999001\",\n    \"name\": \"Comprehensive Test Client\",\n    \"email\": \"comprehensive@test.com\",\n    \"phone\": \"+7-900-123-45-67\",\n    \"city\": \"Екатеринбург\",\n    \"address\": \"ул. Тестовая, 1\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Создание клиента с полным набором данных"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📦 Event Processing - Order",
+      "description": "Все события для сущности Order (created, updated, deleted)",
+      "item": [
+        {
+          "name": "✅ Order Created - Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"{{test_order_id}}\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"status\": \"pending\",\n    \"total_amount\": 5000.00\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное создание заказа"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Order Updated - Success",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"updated\",\n  \"payload\": {\n    \"id\": \"{{test_order_id}}\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"status\": \"completed\",\n    \"total_amount\": 5500.00\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное обновление заказа"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Order Deleted - Success",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"deleted\",\n  \"payload\": {\n    \"id\": \"{{test_order_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное удаление заказа"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Order Created - Different Statuses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"999002\",\n    \"client_id\": \"{{client_id_2}}\",\n    \"status\": \"completed\",\n    \"total_amount\": 7200.00,\n    \"items\": [\n      {\"service\": \"Стрижка\", \"price\": 2000},\n      {\"service\": \"Бритьё\", \"price\": 1500}\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Создание заказа со статусом completed и детальной информацией"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Order Created - Zero Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"999003\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"status\": \"pending\",\n    \"total_amount\": 0.00\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Граничный случай: заказ с нулевой суммой"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🗓️ Event Processing - Visit",
+      "description": "Все события для сущности Visit (created, updated, deleted)",
+      "item": [
+        {
+          "name": "✅ Visit Created - Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"visit\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"{{test_visit_id}}\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"master_id\": \"101\",\n    \"visit_date\": \"2025-10-01T14:00:00Z\",\n    \"status\": \"scheduled\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное создание визита"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Visit Updated - Success",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"visit\",\n  \"event\": \"updated\",\n  \"payload\": {\n    \"id\": \"{{test_visit_id}}\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"master_id\": \"102\",\n    \"visit_date\": \"2025-10-02T15:00:00Z\",\n    \"status\": \"completed\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное обновление визита"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Visit Deleted - Success",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"visit\",\n  \"event\": \"deleted\",\n  \"payload\": {\n    \"id\": \"{{test_visit_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Успешное удаление визита"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Visit Created - Different Masters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"visit\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"999004\",\n    \"client_id\": \"{{client_id_2}}\",\n    \"master_id\": \"103\",\n    \"visit_date\": \"2025-10-15T11:30:00Z\",\n    \"status\": \"scheduled\",\n    \"service_type\": \"Стрижка + Бритьё\",\n    \"duration_minutes\": 60\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Создание визита с дополнительной информацией"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Visit Created - Cancelled Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"visit\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"999005\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"master_id\": \"104\",\n    \"visit_date\": \"2025-10-20T16:00:00Z\",\n    \"status\": \"cancelled\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Создание отмененного визита"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "❌ Event Processing - Negative Cases",
+      "description": "Негативные сценарии и валидация",
+      "item": [
+        {
+          "name": "❌ Invalid Entity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"product\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"123\",\n    \"name\": \"Test Product\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Попытка отправить событие с несуществующей entity 'product'"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Invalid Event Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"archived\",\n  \"payload\": {\n    \"id\": \"123\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Попытка отправить событие с несуществующим типом 'archived'"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Missing Entity Field",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"123\",\n    \"name\": \"Test\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Отсутствует обязательное поле 'entity'"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Missing Event Field",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"payload\": {\n    \"id\": \"123\",\n    \"name\": \"Test\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Отсутствует обязательное поле 'event'"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Missing Payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Отсутствует обязательное поле 'payload'"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Empty Payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Пустой payload"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Invalid JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"123\",\n    \"name\": \"Test\"\n  \n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Невалидный JSON (отсутствует закрывающая скобка)"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Empty Body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Пустое тело запроса"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Wrong Content-Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"123\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Неправильный Content-Type (text/plain вместо application/json)"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Case Sensitive Entity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"CLIENT\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"123\",\n    \"name\": \"Test\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Проверка чувствительности к регистру для entity"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Case Sensitive Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"CREATED\",\n  \"payload\": {\n    \"id\": \"123\",\n    \"name\": \"Test\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Проверка чувствительности к регистру для event"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🔍 Search API",
+      "description": "Полный набор тестов для поиска салонов и мастеров",
+      "item": [
+        {
+          "name": "✅ Search by Address (Мельникова)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Мельникова",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Мельникова"
+                }
+              ]
+            },
+            "description": "Поиск салонов по адресу Мельникова"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search by Name (МужикиPRO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=МужикиPRO",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "МужикиPRO"
+                }
+              ]
+            },
+            "description": "Поиск салонов по названию"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search by City (Екатеринбург)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Екатеринбург",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Екатеринбург"
+                }
+              ]
+            },
+            "description": "Поиск по городу"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search Master by Name (Дмитрий)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Дмитрий",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Дмитрий"
+                }
+              ]
+            },
+            "description": "Поиск мастера по имени"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search by Specialization (Барбер)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Барбер",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Барбер"
+                }
+              ]
+            },
+            "description": "Поиск по специализации мастера"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Partial Match (мель)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=мель",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "мель"
+                }
+              ]
+            },
+            "description": "Поиск по части адреса (должен найти Мельникова)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Case Insensitive (БАРБЕР)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=БАРБЕР",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "БАРБЕР"
+                }
+              ]
+            },
+            "description": "Проверка поиска без учета регистра"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search by Street (Ленина)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Ленина",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Ленина"
+                }
+              ]
+            },
+            "description": "Поиск по улице Ленина"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search by Salon Number (38)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=38",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "38"
+                }
+              ]
+            },
+            "description": "Поиск по номеру дома в адресе"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Multiple Results (про)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=про",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "про"
+                }
+              ]
+            },
+            "description": "Поиск, возвращающий множественные результаты"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Master Full Name (Каримов)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Каримов",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Каримов"
+                }
+              ]
+            },
+            "description": "Поиск по фамилии мастера"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Specialization (ТОП-мастер)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=ТОП-мастер",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "ТОП-мастер"
+                }
+              ]
+            },
+            "description": "Поиск по специализации ТОП-мастер"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Specialization (Колорист)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Колорист",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Колорист"
+                }
+              ]
+            },
+            "description": "Поиск колориста"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - All Salons (Барбершоп)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=Барбершоп",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Барбершоп"
+                }
+              ]
+            },
+            "description": "Поиск всех барбершопов"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Search - Empty Query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Поиск с пустым запросом"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Search - No Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=НесуществующийСалон123",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "НесуществующийСалон123"
+                }
+              ]
+            },
+            "description": "Поиск без результатов"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Search - Missing Query Parameter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"]
+            },
+            "description": "Запрос без параметра q"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Special Characters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=пр.",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "пр."
+                }
+              ]
+            },
+            "description": "Поиск со спецсимволами (проспект)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Search - Single Character",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=а",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "а"
+                }
+              ]
+            },
+            "description": "Поиск по одной букве"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👥 Client API - Complete",
+      "description": "Полное тестирование API клиентов для всех клиентов из базы",
+      "item": [
+        {
+          "name": "✅ Get Client Details (824716)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824716",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824716"]
+            },
+            "description": "Получить детали клиента 824716 с событиями (Мельникова, 38)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Employees (824716)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824716/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824716", "employees"]
+            },
+            "description": "Получить сотрудников клиента 824716"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Details (824717)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824717",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824717"]
+            },
+            "description": "Получить детали клиента 824717 (Академика Сахарова, 39)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Employees (824717)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824717/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824717", "employees"]
+            },
+            "description": "Получить сотрудников клиента 824717"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Details (824718)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824718",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824718"]
+            },
+            "description": "Получить детали клиента 824718 (Куйбышева, 32)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Employees (824718)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824718/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824718", "employees"]
+            },
+            "description": "Получить сотрудников клиента 824718"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Details (824719)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824719",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824719"]
+            },
+            "description": "Получить детали клиента 824719 (Новгородцевой, 15)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Employees (824719)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824719/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824719", "employees"]
+            },
+            "description": "Получить сотрудников клиента 824719"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Details (824720)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824720",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824720"]
+            },
+            "description": "Получить детали клиента 824720 (Ленина, 97)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Get Client Employees (824720)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/824720/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "824720", "employees"]
+            },
+            "description": "Получить сотрудников клиента 824720"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Get Non-Existent Client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "999999"]
+            },
+            "description": "Попытка получить несуществующего клиента"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Get Client with Invalid ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/invalid_id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "invalid_id"]
+            },
+            "description": "Попытка получить клиента с невалидным ID"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Get Employees - Non-Existent Client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/999999/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "999999", "employees"]
+            },
+            "description": "Попытка получить сотрудников несуществующего клиента"
+          },
+          "response": []
+        },
+        {
+          "name": "❌ Get Employees - Invalid ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/abc/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "abc", "employees"]
+            },
+            "description": "Попытка получить сотрудников с невалидным ID клиента"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🧪 Integration & Edge Cases",
+      "description": "Интеграционные тесты и граничные случаи",
+      "item": [
+        {
+          "name": "✅ Full Client Lifecycle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"lifecycle_test_001\",\n    \"name\": \"Lifecycle Test Client\",\n    \"email\": \"lifecycle@test.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Шаг 1: Создание клиента для полного жизненного цикла"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Create Order for Client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"order_lifecycle_001\",\n    \"client_id\": \"lifecycle_test_001\",\n    \"status\": \"pending\",\n    \"total_amount\": 3000.00\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Шаг 2: Создание заказа для клиента"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Create Visit for Client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"visit\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"visit_lifecycle_001\",\n    \"client_id\": \"lifecycle_test_001\",\n    \"master_id\": \"101\",\n    \"visit_date\": \"2025-10-25T10:00:00Z\",\n    \"status\": \"scheduled\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Шаг 3: Создание визита для клиента"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Large Payload Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"large_payload_test\",\n    \"name\": \"Client With Large Data\",\n    \"email\": \"large@test.com\",\n    \"description\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\",\n    \"metadata\": {\n      \"field1\": \"value1\",\n      \"field2\": \"value2\",\n      \"field3\": \"value3\",\n      \"nested\": {\n        \"deep1\": \"data1\",\n        \"deep2\": \"data2\"\n      }\n    },\n    \"tags\": [\"premium\", \"vip\", \"corporate\", \"regular\"],\n    \"preferences\": {\n      \"communication\": \"email\",\n      \"language\": \"ru\",\n      \"timezone\": \"Asia/Yekaterinburg\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Тест с большим payload"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Unicode and Special Characters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"unicode_test_001\",\n    \"name\": \"Клиент с эмодзи 🎉 и спецсимволами\",\n    \"email\": \"unicode@тест.рф\",\n    \"address\": \"ул. Мельникова, 38 (корп. А) - офис №5\",\n    \"notes\": \"Символы: @#$%^&*()_+-={}[]|\\\\:;<>?,./~`\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Тест с Unicode символами и специальными знаками"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Numeric String IDs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"0000000001\",\n    \"name\": \"Numeric ID Test\",\n    \"email\": \"numeric@test.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Тест с числовым строковым ID с ведущими нулями"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Very Long ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"very_long_id_1234567890_abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ\",\n    \"name\": \"Long ID Test\",\n    \"email\": \"longid@test.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Тест с очень длинным ID"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Multiple Events Rapid Fire",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"rapid_fire_{{$timestamp}}\",\n    \"name\": \"Rapid Fire Test {{$timestamp}}\",\n    \"email\": \"rapid{{$timestamp}}@test.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Создание множественных событий (использовать Runner для нагрузочного теста)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Null Values in Optional Fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"null_test_001\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"status\": \"pending\",\n    \"total_amount\": 0,\n    \"notes\": null,\n    \"discount\": null\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Тест с null значениями в опциональных полях"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Boolean and Number Types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"types_test_001\",\n    \"name\": \"Types Test\",\n    \"email\": \"types@test.com\",\n    \"is_active\": true,\n    \"is_vip\": false,\n    \"balance\": 12345.67,\n    \"visits_count\": 0,\n    \"rating\": 4.8\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Тест с различными типами данных (boolean, number, float)"
+          },
+          "response": []
+        },
+        {
+          "name": "✅ Array in Payload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"array_test_001\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"status\": \"completed\",\n    \"total_amount\": 8500.00,\n    \"services\": [\n      {\"id\": 1, \"name\": \"Стрижка\", \"price\": 2000},\n      {\"id\": 2, \"name\": \"Бритьё\", \"price\": 1500},\n      {\"id\": 3, \"name\": \"Укладка\", \"price\": 3000},\n      {\"id\": 4, \"name\": \"Окрашивание\", \"price\": 2000}\n    ],\n    \"payment_methods\": [\"card\", \"cash\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Тест с массивами объектов в payload"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📊 Performance & Load Tests",
+      "description": "Тесты производительности и нагрузки (использовать Collection Runner)",
+      "item": [
+        {
+          "name": "⚡ Concurrent Client Creation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"client\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"perf_client_{{$randomInt}}\",\n    \"name\": \"Performance Test Client {{$randomInt}}\",\n    \"email\": \"perf{{$randomInt}}@test.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Использовать в Collection Runner для создания множественных клиентов одновременно"
+          },
+          "response": []
+        },
+        {
+          "name": "⚡ Concurrent Order Creation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entity\": \"order\",\n  \"event\": \"created\",\n  \"payload\": {\n    \"id\": \"perf_order_{{$randomInt}}\",\n    \"client_id\": \"{{client_id_1}}\",\n    \"status\": \"pending\",\n    \"total_amount\": {{$randomInt}}\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "events"]
+            },
+            "description": "Использовать в Collection Runner для нагрузочного тестирования заказов"
+          },
+          "response": []
+        },
+        {
+          "name": "⚡ Search Performance Test",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q={{$randomWord}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "{{$randomWord}}"
+                }
+              ]
+            },
+            "description": "Тест производительности поиска со случайными запросами"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
