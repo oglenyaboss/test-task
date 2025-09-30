@@ -345,6 +345,8 @@ docker-compose down -v
 
 ## 🧪 Тестирование API
 
+Для удобства есть подробное руководство по тестированию с коллекцией Postman: [Postman Testing Guide](postman/TESTING_GUIDE.md)
+
 ### Создание события клиента
 
 ```bash
